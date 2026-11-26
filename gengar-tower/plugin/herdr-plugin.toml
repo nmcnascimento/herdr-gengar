@@ -1,0 +1,19 @@
+# Keeps the Gengar sidebar agent cards ($card0..$card4) in sync instantly.
+# install.sh copies this to ~/.config/herdr/plugins/gengar-sidebar/ and links it.
+id = "gengar.sidebar"
+name = "Gengar sidebar cards"
+version = "1.0.0"
+min_herdr_version = "0.7.0"
+description = "Pokémon Tower agent cards for the herdr sidebar (needs herdr-tower)"
+platforms = ["linux"]
+
+[[startup]]
+command = ["sh", "-c", "exec \"$HOME/.local/bin/herdr-tower\" --sidebar-sync"]
+
+[[events]]
+on = "pane.agent_detected"
+command = ["sh", "-c", "exec \"$HOME/.local/bin/herdr-tower\" --sidebar-sync"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["sh", "-c", "exec \"$HOME/.local/bin/herdr-tower\" --sidebar-sync"]

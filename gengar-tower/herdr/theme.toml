@@ -1,0 +1,73 @@
+# Gengar / Pokémon Tower theme for herdr — merged into ~/.config/herdr/config.toml by install.sh
+
+# ───────────────────────────────────────────────────────────────
+#  👻  Gengar / Pokémon Tower theme
+#  Palette: shadow-ball purples, Gengar-eye red, candle-flame gold
+#  Landing page: run `herdr-tower` (prefix+shift+m opens/focuses it)
+# ───────────────────────────────────────────────────────────────
+[theme]
+name = "dracula"
+
+[theme.custom]
+panel_bg      = "reset"     # transparent panes → alacritty Gengar bg
+sidebar_bg    = "#1d1128"   # Pokémon Tower night
+active_row_bg = "#3a2152"   # Gengar shadow
+selection_bg  = "#4e2d6e"   # Haunter haze
+surface_dim   = "#170d20"
+surface0      = "#2a1839"
+surface1      = "#3d2457"
+overlay0      = "#5f4878"
+overlay1      = "#8a72a3"
+text          = "#ece4f5"   # ghost white
+subtext0      = "#b9a7cf"
+accent        = "#b48ce8"   # Gengar lavender
+mauve         = "#9b6cd4"   # Gengar body
+red           = "#ff3b5c"   # Gengar eyes  (blocked)
+yellow        = "#ffd56b"   # candle flame (working)
+green         = "#8be9b0"   # spirit wisp  (done)
+blue          = "#8fa8ff"   # Gastly orb
+teal          = "#6fd6d6"   # ectoplasm
+peach         = "#ff9e64"   # Haunter grin
+
+[ui]
+# fixed width so the agent cards fit exactly (card width = sidebar_width - 5)
+sidebar_width = 40
+sidebar_min_width = 40
+sidebar_max_width = 40
+accent = "#b48ce8"
+status_indicators = "symbols"
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = "~/.local/bin/herdr-tower --status-line", interval_seconds = 5, timeout_seconds = 4 },
+  { type = "text", text = "👻 Pokémon Tower" },
+  { type = "datetime", format = "%H:%M" },
+]
+tab_bar_right_separator = "  "
+
+# Agent cards: $card0..$card4 are published per agent pane by `herdr-tower --sidebar-sync`
+# (plugin "gengar.sidebar" + the tab-bar status line).  Border + Pokémon glyphs come from
+# the "Gengar Sprites" color font (tower/build_sprite_font.py) and keep their own colors;
+# the fg below only colors the text: agent name / worktree / model.
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  [{ token = "$card0", fg = "#5f4878" }],
+  [{ token = "$card1", fg = "#ece4f5", bold = true }],
+  [{ token = "$card2", fg = "#b48ce8" }],
+  [{ token = "$card3", fg = "#8a72a3" }],
+  [{ token = "$card4", fg = "#5f4878" }],
+]
+
+[ui.sidebar.spaces]
+row_gap = 0
+rows = [
+  ["state_icon", { token = "workspace", fg = "#ece4f5", bold = true }],
+  [{ token = "branch", fg = "#b48ce8" }, "git_status"],
+]
+
+[[keys.command]]
+key = "prefix+shift+m"
+type = "shell"
+command = "~/.local/bin/herdr-tower --open"
+description = "👻 open Pokémon Tower"
+

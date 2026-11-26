@@ -1,0 +1,58 @@
+# Colors (Gengar / Pokémon Tower) — original palette for herdr theme
+[colors.primary]
+background = '#1a0f24'
+foreground = '#ece4f5'
+dim_foreground = '#b9a7cf'
+bright_foreground = '#ffffff'
+
+[colors.cursor]
+text   = '#1a0f24'
+cursor = '#ff3b5c'
+
+[colors.vi_mode_cursor]
+text   = '#1a0f24'
+cursor = '#ffd56b'
+
+[colors.selection]
+text       = 'CellForeground'
+background = '#4e2d6e'
+
+[colors.search.matches]
+foreground = '#1a0f24'
+background = '#9b6cd4'
+
+[colors.search.focused_match]
+foreground = '#1a0f24'
+background = '#ffd56b'
+
+[colors.footer_bar]
+foreground = '#ece4f5'
+background = '#3a2152'
+
+[colors.hints.start]
+foreground = '#1a0f24'
+background = '#ffd56b'
+
+[colors.hints.end]
+foreground = '#1a0f24'
+background = '#b48ce8'
+
+[colors.normal]
+black   = '#2a1839'
+red     = '#ff3b5c'
+green   = '#8be9b0'
+yellow  = '#ffd56b'
+blue    = '#8fa8ff'
+magenta = '#b48ce8'
+cyan    = '#6fd6d6'
+white   = '#d6cbe4'
+
+[colors.bright]
+black   = '#5f4878'
+red     = '#ff6f87'
+green   = '#b2f5cc'
+yellow  = '#ffe49a'
+blue    = '#b3c3ff'
+magenta = '#d2b4ff'
+cyan    = '#9ae9e9'
+white   = '#ffffff'

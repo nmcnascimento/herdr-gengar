@@ -1,0 +1,9 @@
+#!/bin/sh
+# 👻 herdr-tower — Pokémon Tower landing page for herdr agents
+# Needs Python >= 3.11 (tomllib). Override the interpreter with HERDR_TOWER_PYTHON.
+for py in "$HERDR_TOWER_PYTHON" /usr/bin/python3 python3; do
+  [ -n "$py" ] && "$py" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null && \
+    exec "$py" "$HOME/.config/herdr/tower/herdr_tower.py" "$@"
+done
+echo "herdr-tower: Python >= 3.11 not found (set HERDR_TOWER_PYTHON)" >&2
+exit 127

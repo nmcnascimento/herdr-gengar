@@ -1,0 +1,27 @@
+# herdr-tower — model → Pokémon tier mapping.
+# Rules are checked top-to-bottom; first regex match (case-insensitive) wins.
+# Unknown models fall back to `default` (shown with a "?").
+
+default = "Gastly"
+
+# Cheap / fast models first so e.g. "gemini-flash" or "gpt-5.4-nano" don't match a bigger tier.
+[[tier]]
+pokemon = "Gastly"
+match = ["haiku", "flash", "\\bmini\\b", "\\bnano\\b", "\\blite\\b", "small", "fast"]
+
+# Most expensive / highest-reasoning models.
+[[tier]]
+pokemon = "Gengar"
+match = ["opus", "-sol", "codex", "argon", "o1", "o3", "ultra", "pro\\b", "\\bmax\\b"]
+
+# Everything in the middle.
+[[tier]]
+pokemon = "Haunter"
+match = ["sonnet", "luna", "terra", "gemini", "grok", "gpt", "mai", "claude"]
+
+# Reasoning effort shifts the tier: +1 evolves, -1 devolves (clamped Gastly..Gengar).
+[effort]
+xhigh = 1
+max = 1
+low = -1
+minimal = -1
